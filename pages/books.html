@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Catalog - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html" class="active">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Books Catalog</h1>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by title, author or category...">
+            <button onclick="searchBooks()">Search</button>
+        </div>
+        <div class="card-grid">
+            <div class="book-card">
+                <img src="alchemist.jpg" alt="The Alchemist">
+                <div class="card-content">
+                    <h3>The Alchemist</h3>
+                    <p>Paulo Coelho</p>
+                    <div class="card-meta">
+                        <span>Fiction</span>
+                        <span class="status-badge status-available">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <img src="atomichabits.jpg" alt="Atomic Habits">
+                <div class="card-content">
+                    <h3>Atomic Habits</h3>
+                    <p>James Clear</p>
+                    <div class="card-meta">
+                        <span>Non-Fiction</span>
+                        <span class="status-badge status-borrowed">Borrowed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <img src="thinkandgrowrich.jpg" alt="Think and Grow Rich">
+                <div class="card-content">
+                    <h3>Think and Grow Rich</h3>
+                    <p>Napoleon Hill</p>
+                    <div class="card-meta">
+                        <span>Non-Fiction</span>
+                        <span class="status-badge status-available">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <img src="thepowerofhabit.jpg" alt="Habit Tracking">
+                <div class="card-content">
+                    <h3>Habit Tracking</h3>
+                    <p>David Allen</p>
+                    <div class="card-meta">
+                        <span>Self-Help</span>
+                        <span class="status-badge status-available">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <img src="thepowerofnow.jpg" alt="The Power of Now">
+                <div class="card-content">
+                    <h3>The Power of Now</h3>
+                    <p>Eckhart Tolle</p>
+                    <div class="card-meta">
+                        <span>Philosophy</span>
+                        <span class="status-badge status-available">Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <img src="wingsoffire.jpg" alt="Wings of Fire">
+                <div class="card-content">
+                    <h3>Wings of Fire</h3>
+                    <p>Apj Abdul Kalam</p>
+                    <div class="card-meta">
+                        <span>Biography</span>
+                        <span class="status-badge status-available">Available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+
+    function searchBooks() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.querySelectorAll('.book-card');
+        
+        cards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const author = card.querySelector('p').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || author.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

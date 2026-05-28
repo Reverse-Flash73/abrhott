@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html" class="active">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Reports</h1>
+            <button class="btn" style="float: right;">Generate Report</button>
+        </div>
+
+        <div class="search-container">
+            <input type="date" id="fromDate" style="flex: 1;">
+            <span style="margin: 0 10px; color: #cbd5e1;">to</span>
+            <input type="date" id="toDate" style="flex: 1;">
+            <button onclick="generateReport()">Generate Report</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <h3>Books Borrowed</h3>
+                <div class="number">125</div>
+            </div>
+            <div class="stat-card green">
+                <h3>New Members</h3>
+                <div class="number">45</div>
+            </div>
+            <div class="stat-card yellow">
+                <h3>Returned Books</h3>
+                <div class="number">15</div>
+            </div>
+            <div class="stat-card red">
+                <h3>Overdue Books</h3>
+                <div class="number">2</div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h3>Books Borrowed Overview</h3>
+            <div class="chart-placeholder" style="background: #1e293b; padding: 40px; border-radius: 10px; text-align: center; color: #cbd5e1;">
+                <img src="report.jpg" alt="Book Cover" style="width: 60%; height: auto;">
+                 
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+
+    function generateReport() {
+        const fromDate = document.getElementById('fromDate').value;
+        const toDate = document.getElementById('toDate').value;
+        if (fromDate && toDate) {
+            alert(`Report generated for ${fromDate} to ${toDate}`);
+        }
+    }
+</script>
+</body>
+</html>

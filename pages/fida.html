@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fida Login - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="auth-page" style="background-image: url('IMG_20260517_114212_405.jpg');">
+    <div class="auth-overlay"></div>
+    
+    <div class="auth-container">
+        <form class="auth-form" id="fidaForm">
+            <div class="form-header">
+                <div class="form-logo">📚</div>
+                <h2>ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h2>
+            </div>
+            
+            <h3>Fayda Login</h3>
+            <p class="form-subtitle">Enter your 12-digit Fayda number</p>
+
+            <div class="form-group">
+                <label for="fayda">Enter 12-digit Fayda number</label>
+                <input type="text" id="fayda" name="fayda" placeholder="Enter 12-digit FAYDA number" maxlength="12" required pattern="[0-9]{12}">
+            </div>
+
+            <div class="fayda-info">
+                <p><strong>ℹ️ Note:</strong> FAYDA number must be exactly 12 digits.<br>No more, no less.</p>
+            </div>
+
+            <button type="submit" class="btn-submit">Login with FAYDA</button>
+
+            <div class="form-footer">
+                <p><a href="login.html">← Back to Login</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        document.getElementById('fidaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fayda = document.getElementById('fayda').value;
+
+            if (fayda.length === 12) {
+                localStorage.setItem('user', JSON.stringify({
+                    fayda: fayda,
+                    loggedIn: true
+                }));
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('FAYDA number must be exactly 12 digits!');
+            }
+        });
+    </script>
+</body>
+</html>

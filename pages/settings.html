@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html" class="active">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Settings</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'password')">Change Password</button>
+            <button class="tab-btn" onclick="switchTab(event, 'privacy')">Privacy Settings</button>
+            <button class="tab-btn" onclick="switchTab(event, 'language')">Language</button>
+        </div>
+
+        <div id="password" class="tab-content active">
+            <form class="settings-form">
+                <div class="form-group">
+                    <label for="current">Current Password</label>
+                    <input type="password" id="current" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label for="new">New Password</label>
+                    <input type="password" id="new" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm">Confirm Password</label>
+                    <input type="password" id="confirm" placeholder="Confirm new password">
+                </div>
+                <button type="submit" class="btn-submit">Update Password</button>
+            </form>
+        </div>
+
+        <div id="privacy" class="tab-content">
+            <form class="settings-form">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy1" checked>
+                    <label for="privacy1">Allow profile visibility to other members</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy2" checked>
+                    <label for="privacy2">Receive email notifications</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacy3">
+                    <label for="privacy3">Show activity on profile</label>
+                </div>
+                <button type="submit" class="btn-submit">Save Privacy Settings</button>
+            </form>
+        </div>
+
+        <div id="language" class="tab-content">
+            <form class="settings-form">
+                <div class="form-group">
+                    <label for="lang">Select Language</label>
+                    <select id="lang">
+                        <option>English</option>
+                        <option>Amharic</option>
+                        <option>French</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Save Language</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+
+    function switchTab(evt, tabName) {
+        const tabcontents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontents.length; i++) {
+            tabcontents[i].classList.remove("active");
+        }
+
+        const tabbuttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tabbuttons.length; i++) {
+            tabbuttons[i].classList.remove("active");
+        }
+
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+</body>
+</html>

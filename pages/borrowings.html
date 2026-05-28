@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Book - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html" class="active">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Borrow Books</h1>
+        </div>
+
+        <form class="borrow-form">
+            <div class="form-group">
+                <label for="book">Select Book</label>
+                <select id="book" required>
+                    <option value="">Select a Book to Borrow</option>
+                    <option value="The Alchemist">The Alchemist - Paulo Coelho</option>
+                    <option value="Atomic Habits">Atomic Habits - James Clear</option>
+                    <option value="Think and Grow Rich">Think and Grow Rich - Napoleon Hill</option>
+                    <option value="To Kill a Mockingbird">To Kill a Mockingbird - Harper Lee</option>
+<option value="1984">1984 - George Orwell</option>
+<option value="The Great Gatsby">The Great Gatsby - F. Scott Fitzgerald</option>
+<option value="Pride and Prejudice">Pride and Prejudice - Jane Austen</option>
+<option value="The Catcher in the Rye">The Catcher in the Rye - J.D. Salinger</option>
+<option value="The Hobbit">The Hobbit - J.R.R. Tolkien</option>
+<option value="Fahrenheit 451">Fahrenheit 451 - Ray Bradbury</option>
+<option value="Brave New World">Brave New World - Aldous Huxley</option>
+<option value="Lord of the Flies">Lord of the Flies - William Golding</option>
+<option value="Animal Farm">Animal Farm - George Orwell</option>
+<option value="The Book Thief">The Book Thief - Markus Zusak</option>
+<option value="The Chronicles of Narnia">The Chronicles of Narnia - C.S. Lewis</option>
+<option value="The Picture of Dorian Gray">The Picture of Dorian Gray - Oscar Wilde</option>
+<option value="Frankenstein">Frankenstein - Mary Shelley</option>
+<option value="Dracula">Dracula - Bram Stoker</option>
+<option value="The Kite Runner">The Kite Runner - Khaled Hosseini</option>
+<option value="Life of Pi">Life of Pi - Yann Martel</option>
+<option value="Little Women">Little Women - Louisa May Alcott</option>
+<option value="Jane Eyre">Jane Eyre - Charlotte Brontë</option>
+<option value="Wuthering Heights">Wuthering Heights - Emily Brontë</option>
+                    <option value="Moby-Dick">Moby-Dick - Herman Melville</option>
+<option value="War and Peace">War and Peace - Leo Tolstoy</option>
+<option value="Ulysses">Ulysses - James Joyce</option>
+<option value="The Odyssey">The Odyssey - Homer</option>
+<option value="The Divine Comedy">The Divine Comedy - Dante Alighieri</option>
+<option value="Crime and Punishment">Crime and Punishment - Fyodor Dostoevsky</option>
+<option value="The Brothers Karamazov">The Brothers Karamazov - Fyodor Dostoevsky</option>
+<option value="One Hundred Years of Solitude">One Hundred Years of Solitude - Gabriel García Márquez</option>
+<option value="The Sound and the Fury">The Sound and the Fury - William Faulkner</option>
+<option value="Catch-22">Catch-22 - Joseph Heller</option>
+<option value="The Grapes of Wrath">The Grapes of Wrath - John Steinbeck</option>
+<option value="Of Mice and Men">Of Mice and Men - John Steinbeck</option>
+<option value="Lolita">Lolita - Vladimir Nabokov</option>
+<option value="The Stranger">The Stranger - Albert Camus</option>
+<option value="The Metamorphosis">The Metamorphosis - Franz Kafka</option>
+<option value="The Trial">The Trial - Franz Kafka</option>
+<option value="The Count of Monte Cristo">The Count of Monte Cristo - Alexandre Dumas</option>
+<option value="The Three Musketeers">The Three Musketeers - Alexandre Dumas</option>
+<option value="Les Misérables">Les Misérables - Victor Hugo</option>
+<option value="The Hunchback of Notre-Dame">The Hunchback of Notre-Dame - Victor Hugo</option>
+<option value="Don Quixote">Don Quixote - Miguel de Cervantes</option>
+<option value="The Illiad">The Illiad - Homer</option>
+<option value="Great Expectations">Great Expectations - Charles Dickens</option>
+<option value="A Tale of Two Cities">A Tale of Two Cities - Charles Dickens</option>
+<option value="Oliver Twist">Oliver Twist - Charles Dickens</option>
+<option value="A Christmas Carol">A Christmas Carol - Charles Dickens</option>
+<option value="The Old Man and the Sea">The Old Man and the Sea - Ernest Hemingway</option>
+<option value="For Whom the Bell Tolls">For Whom the Bell Tolls - Ernest Hemingway</option>
+<option value="A Farewell to Arms">A Farewell to Arms - Ernest Hemingway</option>
+<option value="The Sun Also Rises">The Sun Also Rises - Ernest Hemingway</option>
+<option value="The Road">The Road - Cormac McCarthy</option>
+<option value="No Country for Old Men">No Country for Old Men - Cormac McCarthy</option>
+<option value="Blood Meridian">Blood Meridian - Cormac McCarthy</option>
+<option value="Beloved">Beloved - Toni Morrison</option>
+<option value="The Bluest Eye">The Bluest Eye - Toni Morrison</option>
+<option value="Song of Solomon">Song of Solomon - Toni Morrison</option>
+<option value="Invisible Man">Invisible Man - Ralph Ellison</option>
+<option value="Native Son">Native Son - Richard Wright</option>
+<option value="Their Eyes Were Watching God">Their Eyes Were Watching God - Zora Neale Hurston</option>
+<option value="Go Tell It on the Mountain">Go Tell It on the Mountain - James Baldwin</option>
+<option value="The Color Purple">The Color Purple - Alice Walker</option>
+<option value="Things Fall Apart">Things Fall Apart - Chinua Achebe</option>
+<option value="Midnight's Children">Midnight's Children - Salman Rushdie</option>
+<option value="The Satanic Verses">The Satanic Verses - Salman Rushdie</option>
+<option value="The God of Small Things">The God of Small Things - Arundhati Roy</option>
+<option value="A Fine Balance">A Fine Balance - Rohinton Mistry</option>
+<option value="The White Tiger">The White Tiger - Aravind Adiga</option>
+<option value="Life of Pi">Life of Pi - Yann Martel</option>
+<option value="The English Patient">The English Patient - Michael Ondaatje</option>
+<option value="The Remains of the Day">The Remains of the Day - Kazuo Ishiguro</option>
+
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="member">Select Member</label>
+                <select id="member" required>
+                    <option value="">Select Member</option>
+                    <option value="John Doe">John Doe (john@example.com)</option>
+                    <option value="Jane Smith">Jane Smith (jane@example.com)</option>
+                    <option value="Jane Smith">Jane Smith (jane.smith@example.com)</option>
+<option value="Michael Johnson">Michael Johnson (mjohnson@example.com)</option>
+<option value="Emily Davis">Emily Davis (emily.davis@example.com)</option>
+<option value="David Brown">David Brown (dbrown@example.com)</option>
+<option value="Sarah Miller">Sarah Miller (sarah.m@example.com)</option>
+<option value="James Wilson">James Wilson (jwilson@example.com)</option>
+<option value="Jessica Moore">Jessica Moore (jess.moore@example.com)</option>
+<option value="Robert Taylor">Robert Taylor (rtaylor@example.com)</option>
+<option value="Amanda Anderson">Amanda Anderson (amanda.a@example.com)</option>
+<option value="William Thomas">William Thomas (wthomas@example.com)</option>
+<option value="Ashley Jackson">Ashley Jackson (ajackson@example.com)</option>
+<option value="Richard White">Richard White (rwhite@example.com)</option>
+<option value="Megan Harris">Megan Harris (mharris@example.com)</option>
+<option value="Thomas Martin">Thomas Martin (tmartin@example.com)</option>
+<option value="Jennifer Thompson">Jennifer Thompson (jthompson@example.com)</option>
+<option value="Charles Garcia">Charles Garcia (cgarcia@example.com)</option>
+<option value="Mary Martinez">Mary Martinez (mmartinez@example.com)</option>
+<option value="Christopher Robinson">Christopher Robinson (crobinson@example.com)</option>
+<option value="Patricia Clark">Patricia Clark (pclark@example.com)</option>
+<option value="Daniel Rodriguez">Daniel Rodriguez (drodriguez@example.com)</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="borrowDate">Date of Borrowing</label>
+                <input type="date" id="borrowDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="returnDate">Expected Return Date</label>
+                <input type="date" id="returnDate" required>
+            </div>
+
+            <div class="borrow-note">
+                <p>📌 <strong>Note:</strong> Books must be returned on or before the due date mentioned on the borrowing slip.</p>
+            </div>
+
+            <button type="submit" class="btn-submit">Borrow Book</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+
+    // Set today's date as default
+    document.getElementById('borrowDate').valueAsDate = new Date();
+</script>
+</body>
+</html>

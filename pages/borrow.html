@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Books - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div style="color: #cbd5e1; font-size: 14px;" id="userDisplay"></div>
+</header>
+
+<div class="sidebar">
+    <h2><span class="sidebar-icon">⚙️</span> <span>MENU</span></h2>
+    <a href="dashboard.html"><span class="sidebar-icon">🏠</span> <span>Dashboard</span></a>
+    <a href="books.html"><span class="sidebar-icon">📚</span> <span>Books</span></a>
+    <a href="borrow.html" class="active"><span class="sidebar-icon">📖</span> <span>Borrow Books</span></a>
+    <a href="borrowings.html"><span class="sidebar-icon">↩️</span> <span>My Borrowings</span></a>
+    <a href="members.html"><span class="sidebar-icon">👥</span> <span>Members</span></a>
+    <a href="events.html"><span class="sidebar-icon">📅</span> <span>Events</span></a>
+    <a href="profile.html"><span class="sidebar-icon">👤</span> <span>Profile</span></a>
+    <a href="messages.html"><span class="sidebar-icon">💬</span> <span>Messages</span></a>
+    <a href="settings.html"><span class="sidebar-icon">⚙️</span> <span>Settings</span></a>
+    <button onclick="logout()" style="color: #ef4444; margin-top: 20px;"><span class="sidebar-icon">🚪</span> <span>Logout</span></button>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <h1 style="color: #fbbf24; margin-bottom: 20px;">Borrow a Book</h1>
+
+        <div class="two-column">
+            <div class="column">
+                <img src="IMG_20260517_113341_190.jpg" alt="Book Cover">
+                <h3>Details</h3>
+                <p><strong style="color: #fbbf24;">Category:</strong> <span>Available Copies</span></p>
+                <p><strong style="color: #fbbf24;">Author:</strong> <span>James Clear</span></p>
+            </div>
+
+            <div class="column">
+                <h3>Borrow Books</h3>
+                <p style="color: #cbd5e1; margin-bottom: 20px;">Select a book from the list to borrow</p>
+
+                <form id="borrowForm" style="background: transparent; padding: 0; box-shadow: none; max-width: 100%;">
+                    <div class="form-group">
+                        <label for="book-select" style="color: #cbd5e1;">Select Book</label>
+                        <select id="book-select" style="background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1;">
+                            <option>Select a book...</option>
+                            <option>The Alchemist</option>
+                            <option>Atomic Habits</option>
+                            <option>Think and Grow Rich</option>
+                            <option>Deep Work</option>
+                            <option>The power of now</option>
+                            <option>1984</option>
+                            <option>Rich Dad Poor Dad</option>
+                            <option>Harry Potter</option>
+                            <option>The Hobbit</option>
+                            <option>Sapiens</option>
+                            <option>No Heaven For Good Boys</option>
+                            <option>The Hunger Games</option>
+                            <option>The Book Theif</option>
+                             <option>Ikigai</option>
+                             <option>The 48 Laws Of Power</option>
+                             <option>Outliers</option>
+                             <option>Zero to one</option>
+                             <option>The Monk Who Sold His Ferrari</option>
+                             <option>Start With Why</option>
+                             <option>Meditations</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-select" style="color: #cbd5e1;">Select Member</label>
+                        <select id="member-select" style="background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1;">
+                            <option>Select member...</option>
+                            <option id="currentMember">Current User</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="borrow-date" style="color: #cbd5e1;">Date of Borrowing</label>
+                        <input type="date" id="borrow-date" style="background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="return-date" style="color: #cbd5e1;">Expected Return Date</label>
+                        <input type="date" id="return-date" style="background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1;">
+                    </div>
+
+                    <p style="color: #cbd5e1; font-size: 12px; margin-bottom: 20px;" id="borrowNote">ℹ️ Note: You can keep this book for 14 days</p>
+
+                    <button type="submit" class="btn" style="width: 100%; background: #1e40af;">Borrow Book</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+    </footer>
+</div>
+
+<script src="../script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const user = getCurrentUser();
+    if (user) {
+        document.getElementById('userDisplay').textContent = user.name;
+        document.getElementById('currentMember').textContent = user.name;
+    }
+
+    document.getElementById('borrowForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Book borrowed successfully! Check your borrowings page.');
+    });
+});
+</script>
+</body>
+</html>

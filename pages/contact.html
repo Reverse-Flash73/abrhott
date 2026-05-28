@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html" class="active">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Contact Us</h1>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-item">
+                    <strong>📍 Address</strong>
+                    <p>Arat kilo<br>Addis Ababa, Ethiopia</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>📞 Phone</strong>
+                    <p>+251 111 704 576 /+251 111 704 250</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>✉️ Email</strong>
+                    <p>contact@abrehot.org.et</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>⏰ Working Hours</strong>
+                    <p>Daily: 8:00 AM - 12:00 PM  </p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <h3>Send us a Message</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="Your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Your subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you! Your message has been sent successfully.');
+        this.reset();
+    });
+</script>
+</body>
+</html>

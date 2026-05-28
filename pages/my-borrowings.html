@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Borrowings - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html" class="active">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>My Borrowings</h1>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Book Title</th>
+                        <th>Borrow Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>The Alchemist</td>
+                        <td>May 20, 2024</td>
+                        <td>Jun 27, 2024</td>
+                        <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                        <td><button class="action-btn-small" style="background: #fbbf24; color: #0f172a;">Return</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Atomic Habits</td>
+                        <td>May 18, 2024</td>
+                        <td>Jun 25, 2024</td>
+                        <td><span class="status-badge status-returned">Returned</span></td>
+                        <td><button class="action-btn-small">Return</button></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Rich Dad Poor Dad</td>
+                        <td>May 17, 2024</td>
+                        <td>Jun 24, 2024</td>
+                        <td><span class="status-badge status-returned">Returned</span></td>
+                        <td><button class="action-btn-small">Return</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="borrow-summary">
+            <h3>Return Policy</h3>
+            <p>📌 You must return a book for or within 7 days.</p>
+            <p>📌 Overdue fines will be charged at Rs 5 per day.</p>
+            <p>📌 Damage books will be replaced as per the library policy.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+</script>
+</body>
+</html>

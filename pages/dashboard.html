@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ABREHOT LIBRARY</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1><span class="logo">📚</span> ABREHOT<br><span style="font-size: 12px; font-weight: 400;">LIBRARY SYSTEM</span></h1>
+    </div>
+ <nav>
+        <a href="../index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-right">
+        <span id="userEmail" style="margin-right: 20px; color: #fbbf24;"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="dashboard.html" class="active">🏠 Dashboard</a>
+    <a href="books.html">📖 Books</a>
+    <a href="borrowings.html">📚 Borrow Books</a>
+    <a href="my-borrowings.html">📋 My Borrowing</a>
+    <a href="members.html">👥 Members</a>
+    <a href="events.html">🎯 Events</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="reports.html">📊 Reports</a>
+    <a href="contact.html">📞 Contact</a>
+</div>
+
+<div class="content-wrapper">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <h3>Total Books</h3>
+                <div class="number">12,530</div>
+            </div>
+            <div class="stat-card green">
+                <h3>Available Books</h3>
+                <div class="number">15</div>
+            </div>
+            <div class="stat-card yellow">
+                <h3>Overdue Books</h3>
+                <div class="number">105</div>
+            </div>
+            <div class="stat-card red">
+                <h3>Overdue Books</h3>
+                <div class="number">2</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-section">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="window.location.href='books.html'">
+                        📚 Browse Catalog
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='borrowings.html'">
+                        📖 Borrow a Book
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='my-borrowings.html'">
+                        📋 My Borrowing
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='profile.html'">
+                        👤 Return a Book
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Upcoming Events</h3>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-date">May 15, 2026</div>
+                        <div class="event-title">World Book Day</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">May 20, 2026</div>
+                        <div class="event-title">Author Meet & Greet</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">May 25, 2026</div>
+                        <div class="event-title">Reading Competition</div>
+                    </div>
+                </div>
+                <a href="events.html" style="color: #fbbf24; text-decoration: none; margin-top: 15px; display: inline-block;">View All →</a>
+            </div>
+        </div>
+
+        <div class="recent-section">
+            <h3>Recent Borrowings</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>The Alchemist</td>
+                            <td>May 20, 2024</td>
+                            <td>Jun 27, 2024</td>
+                            <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                            <td><button class="action-btn-small">Return</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Atomic Habits</td>
+                            <td>May 18, 2024</td>
+                            <td>Jun 25, 2024</td>
+                            <td><span class="status-badge status-returned">Returned</span></td>
+                            <td><button class="action-btn-small">Return</button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Rich Dad Poor Dad</td>
+                            <td>May 17, 2024</td>
+                            <td>Jun 24, 2024</td>
+                            <td><span class="status-badge status-returned">Returned</span></td>
+                            <td><button class="action-btn-small">Return</button></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>The 5 AM Club</td>
+                            <td>May 15, 2024</td>
+                            <td>Jun 22, 2024</td>
+                            <td><span class="status-badge status-returned">Returned</span></td>
+                            <td><button class="action-btn-small">Return</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ABREHOT LIBRARY Management System. All rights reserved.</p>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    // Check if user is logged in
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || !user.loggedIn) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmail').textContent = user.email || user.username || 'User';
+    }
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+    }
+</script>
+</body>
+</html>
+       
